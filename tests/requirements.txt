@@ -1,0 +1,6 @@
+# Minimal dependencies to run the tests in this directory
+# (tests/test_matrix_functions.py, tests/test_scale.py, tests/test_cli_smoke.py).
+# Scoped to this PR's HDF5 LOS workflow fix; not a full project dependency list.
+numpy
+h5py
+pytest

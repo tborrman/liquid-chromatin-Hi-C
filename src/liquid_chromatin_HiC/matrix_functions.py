@@ -268,8 +268,10 @@ def get_cis_percent_range(h, r, p):
 	cp_list = []
 	bin_positions = h['bin_positions'][:]
 	resolution =  get_resolution(h)
-	max_NAs = (r/resolution) * p
-	dist = (r/resolution)/2
+	# Python 2 relied on int/int -> int (floor) division here since
+	# dist is used as an integer bin offset for indexing/slicing below.
+	max_NAs = (r // resolution) * p
+	dist = int((r // resolution) // 2)
 	obs = h['interactions'][:]
 	num_bins = len(obs)
 	for i, row in enumerate(obs):

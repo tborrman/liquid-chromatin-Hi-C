@@ -34,8 +34,10 @@ def main():
 
 			bin_positions = f['bin_positions'][:]
 			resolution =  mf.get_resolution(f)
-			max_NAs = (args.r/resolution) * p
-			dist = (args.r/resolution)/2
+			# Python 2 relied on int/int -> int (floor) division here since
+			# dist is used as an integer bin offset for indexing/slicing below.
+			max_NAs = (args.r // resolution) * p
+			dist = int((args.r // resolution) // 2)
 			num_bins = len(obs)
 			for i in range(num_bins):
 				# Check if row is all nan
@@ -67,14 +69,14 @@ def main():
 			f.close()
 		
 		else:
-			print 'ERROR: wrong file extension'
+			print('ERROR: wrong file extension')
 			sys.exit()
 
 	# Get cis percent
 	f = h5py.File(args.i, 'r')
 	cp = mf.get_cis_percent_range(f, args.r, p) 
 	# Write output
-	OUT = open(args.i[:-5] + '_range' + str(args.r/1000000) + 'Mb_cispercent.bedGraph', 'w')
+	OUT = open(args.i[:-5] + '_range' + str(args.r // 1000000) + 'Mb_cispercent.bedGraph', 'w')
 	# Only using 22 autosomes and X
 	y_chrom_bin_start =  f['chr_bin_range'][:][23][0]
 	for i, b in enumerate(f['bin_positions'][:][:y_chrom_bin_start]):
