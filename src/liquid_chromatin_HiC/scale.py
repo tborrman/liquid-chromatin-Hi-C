@@ -16,7 +16,7 @@ def all_x_all_total_reads(file):
 		x = mf.hdf5_2_numpy_matrix(file)
 		total = mf.total_reads(x)
 	else:
-		print 'ERROR: wrong file extension'
+		print('ERROR: wrong file extension')
 		sys.exit()
 	return total
 
@@ -35,7 +35,7 @@ def scaleMatrixbyFactor(file, factor):
 		return scaled_file
 		
 	else:
-		print 'ERROR: wrong file extension'
+		print('ERROR: wrong file extension')
 		sys.exit()
 
 def main():
@@ -51,9 +51,9 @@ def main():
 	scale_factor = 1000000000.0 / total_reads
 
 	# Scale file
-	print 'scaling...'
+	print('scaling...')
 	scaled_file = scaleMatrixbyFactor(args.i, scale_factor)
-	print 'scaling completed'
+	print('scaling completed')
 	
 
 if __name__ == '__main__':
