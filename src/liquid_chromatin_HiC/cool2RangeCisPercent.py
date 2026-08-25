@@ -160,7 +160,7 @@ def _get_mask(n_bins,
     # with NaNs where mask is True:
 
     # initialize with everyhting maked:
-    mask = np.ones(n_bins,dtype=np.bool)
+    mask = np.ones(n_bins,dtype=bool)
 
     # (1) mask grange of each chrom's start and end
     chrom_pairs = zip(chromnames[:-2],chromnames[1:-1])
@@ -200,7 +200,7 @@ def main():
     parser.add_argument('-d', help='number of diagonals to ignore', type=int, default=0)
     parser.add_argument('-n', help='maximum percent of NAs allowed in window', type=float, default=10.0)
     parser.add_argument('-w', help='specify name of the column with balancing weights', type=str, default="weight")
-    parser.add_argument('-t', help='divide cis-range by the total "coverage" (row-sum interpretation)', type=bool, default=False)
+    parser.add_argument('-t', help='divide cis-range by the total "coverage" (row-sum interpretation)', action='store_true', default=False)
     args=parser.parse_args()
 
     # percent of NANs allowed
